@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Research Team | Cardio AI Global Institute</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-deep: #0A2463;
+            --primary-mid: #1E3A8A;
+            --accent-teal: #06B6D4;
+            --accent-coral: #FB7185;
+            --accent-purple: #8B5CF6;
+            --accent-gold: #FBBF24;
+            --accent-green: #10B981;
+            --neutral-dark: #1F2937;
+            --neutral-light: #F9FAFB;
+            --neutral-mid: #6B7280;
+            --bg-gradient: linear-gradient(135deg, #0A2463 0%, #1E3A8A 50%, #06B6D4 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--neutral-dark);
+            overflow-x: hidden;
+            background: var(--neutral-light);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(10, 36, 99, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+        
+        .logo {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent-teal);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--neutral-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-teal);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--bg-gradient);
+            padding: 10rem 2rem 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3.5rem;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        /* Research Areas Section */
+        .research-areas {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .research-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            color: var(--accent-teal);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            margin-bottom: 1.5rem;
+        }
+        
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+        
+        .research-card {
+            background: var(--neutral-light);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .research-card:hover {
+            border-color: var(--accent-teal);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .research-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .research-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.2rem;
+            color: var(--primary-deep);
+            margin-bottom: 0.75rem;
+        }
+        
+        .research-description {
+            color: var(--neutral-mid);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        /* Team Section */
+        .team-section {
+            padding: 6rem 2rem;
+            background: var(--neutral-light);
+        }
+        
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            text-align: center;
+        }
+        
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--bg-gradient);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .member-name {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.1rem;
+            color: var(--primary-deep);
+            margin-bottom: 0.25rem;
+        }
+        
+        .member-title {
+            color: var(--neutral-mid);
+            font-size: 0.9rem;
+        }
+        
+        /* Form Section */
+        .form-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 4rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .form-header h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            color: var(--primary-deep);
+            margin-bottom: 1rem;
+        }
+        
+        .form-header p {
+            color: var(--neutral-mid);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--neutral-dark);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .required {
+            color: var(--accent-coral);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .form-note {
+            background: rgba(6, 182, 212, 0.05);
+            border-left: 4px solid var(--accent-teal);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .form-note p {
+            color: var(--neutral-dark);
+            line-height: 1.7;
+            margin: 0;
+        }
+        
+        .checkbox-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .checkbox-group label {
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-top: 0.25rem;
+            cursor: pointer;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: var(--bg-gradient);
+            color: white;
+            padding: 1.25rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, var(--accent-green), #059669);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+        
+        .success-message h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-deep);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-brand p {
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-column h4 {
+            font-family: 'Libre Baskerville', serif;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent-teal);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .research-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 8rem 1.5rem 4rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .form-container {
+                padding: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="cardio-ai-institute.html" class="logo">
+                Cardio<span>AI</span> Institute
+            </a>
+            <div class="nav-links">
+                <a href="cardio-ai-institute.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="cardio-ai-institute.html#cailp">CAILP</a>
+                <a href="research-innovation.html">Research</a>
+                <a href="case-studies.html">Case Studies</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Contact Research Team</h1>
+            <p class="hero-subtitle">
+                Connect with our world-class researchers to explore collaboration opportunities, discuss research findings, or inquire about our multi-agent cardiovascular AI system.
+            </p>
+        </div>
+    </section>
+
+    <!-- Research Areas -->
+    <section class="research-areas">
+        <div class="research-container">
+            <div class="section-header">
+                <div class="section-tag">Our Research Focus</div>
+                <h2 class="section-title">Areas of Expertise</h2>
+            </div>
+            
+            <div class="research-grid">
+                <div class="research-card">
+                    <div class="research-icon">🤖</div>
+                    <h3 class="research-title">Multi-Agent AI Systems</h3>
+                    <p class="research-description">
+                        Development and validation of coordinated AI agents for comprehensive cardiovascular risk assessment and clinical decision support.
+                    </p>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-icon">🧮</div>
+                    <h3 class="research-title">Risk Prediction Models</h3>
+                    <p class="research-description">
+                        Advanced machine learning algorithms for cardiovascular event prediction and patient stratification across diverse populations.
+                    </p>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-icon">⌚</div>
+                    <h3 class="research-title">IoMT Integration</h3>
+                    <p class="research-description">
+                        Real-time integration of wearable device data and remote monitoring technologies for continuous cardiac surveillance.
+                    </p>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-icon">🖼️</div>
+                    <h3 class="research-title">Medical Imaging AI</h3>
+                    <p class="research-description">
+                        Computer vision applications for automated cardiac imaging analysis across echocardiography, CT, MRI, and other modalities.
+                    </p>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-icon">✓</div>
+                    <h3 class="research-title">External Validation</h3>
+                    <p class="research-description">
+                        Multi-site validation frameworks ensuring AI models perform reliably across diverse healthcare settings and patient populations.
+                    </p>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-icon">🌍</div>
+                    <h3 class="research-title">Global Health Equity</h3>
+                    <p class="research-description">
+                        Research focused on reducing cardiovascular health disparities and expanding AI access in resource-limited settings.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Team -->
+    <section class="team-section">
+        <div class="team-container">
+            <div class="section-header">
+                <div class="section-tag">Meet the Team</div>
+                <h2 class="section-title">Principal Investigators</h2>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">👨‍🔬</div>
+                    <div class="member-name">Dr. Sarah Chen</div>
+                    <div class="member-title">Chief Research Officer</div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-avatar">👨‍⚕️</div>
+                    <div class="member-name">Dr. James Rodriguez</div>
+                    <div class="member-title">Director, AI Validation</div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-avatar">👩‍💻</div>
+                    <div class="member-name">Dr. Priya Patel</div>
+                    <div class="member-title">Lead, Machine Learning</div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-avatar">👨‍🔬</div>
+                    <div class="member-name">Dr. Michael Thompson</div>
+                    <div class="member-title">Director, Clinical Trials</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="form-container">
+            <div class="success-message" id="successMessage">
+                <h3>✓ Message Sent!</h3>
+                <p>Thank you for contacting our research team. We will review your inquiry and respond within 2-3 business days.</p>
+            </div>
+            
+            <div class="form-header">
+                <h2>Send Us a Message</h2>
+                <p>
+                    Fill out the form below to get in touch with our research team. Whether you're interested in collaboration, have questions about our studies, or want to learn more about our AI systems, we'd love to hear from you.
+                </p>
+            </div>
+            
+            <form id="contactForm">
+                <!-- Personal Information -->
+                <div class="form-note">
+                    <p><strong>Your Information</strong></p>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="organization">Organization/Institution</label>
+                    <input type="text" id="organization" name="organization">
+                </div>
+                
+                <div class="form-group">
+                    <label for="title">Title/Position</label>
+                    <input type="text" id="title" name="title">
+                </div>
+                
+                <!-- Inquiry Details -->
+                <div class="form-note" style="margin-top: 3rem;">
+                    <p><strong>Inquiry Details</strong></p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="inquiryType">Type of Inquiry <span class="required">*</span></label>
+                    <select id="inquiryType" name="inquiryType" required>
+                        <option value="">Select inquiry type</option>
+                        <option value="collaboration">Research Collaboration</option>
+                        <option value="data">Data Sharing / Partnership</option>
+                        <option value="validation">Multi-Site Validation Study</option>
+                        <option value="publication">Publication / Citation Inquiry</option>
+                        <option value="technical">Technical Questions</option>
+                        <option value="implementation">Clinical Implementation</option>
+                        <option value="education">Educational / Training Programs</option>
+                        <option value="media">Media / Press Inquiry</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Research Areas of Interest</label>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" name="researchArea" value="multi-agent">
+                            Multi-Agent AI Systems
+                        </label>
+                        <label>
+                            <input type="checkbox" name="researchArea" value="risk-prediction">
+                            Risk Prediction Models
+                        </label>
+                        <label>
+                            <input type="checkbox" name="researchArea" value="iomt">
+                            IoMT & Wearable Devices
+                        </label>
+                        <label>
+                            <input type="checkbox" name="researchArea" value="imaging">
+                            Medical Imaging AI
+                        </label>
+                        <label>
+                            <input type="checkbox" name="researchArea" value="validation">
+                            External Validation
+                        </label>
+                        <label>
+                            <input type="checkbox" name="researchArea" value="equity">
+                            Health Equity & Global Health
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject <span class="required">*</span></label>
+                    <input type="text" id="subject" name="subject" required placeholder="Brief summary of your inquiry">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message <span class="required">*</span></label>
+                    <textarea id="message" name="message" required placeholder="Please provide details about your inquiry, including any specific questions or areas you'd like to discuss..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="attachments">Relevant Publications or Documents</label>
+                    <textarea id="attachments" name="attachments" placeholder="If you have relevant publications, research proposals, or documents to share, please list them here or indicate that you'll send them via email..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="timeline">Preferred Response Timeline</label>
+                    <select id="timeline" name="timeline">
+                        <option value="">Select timeline preference</option>
+                        <option value="urgent">Urgent (within 48 hours)</option>
+                        <option value="standard">Standard (2-3 business days)</option>
+                        <option value="flexible">Flexible (within 1 week)</option>
+                        <option value="no-rush">No Rush</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>CardioAI Institute</h3>
+                    <p>
+                        Leading the global advancement of artificial intelligence in cardiovascular medicine through education, research, and innovation.
+                    </p>
+                    <p style="margin-top: 1.5rem;">
+                        📍 Dublin, Ohio & San Francisco, CA<br>
+                        🌐 www.cardioailive.com<br>
+                        📧 support@cardioailive.com<br>
+                        📞 +1 (614) 967-8728
+                    </p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="https://cardioai-leadership-program-overvie.vercel.app/" target="_blank">CAILP Overview</a></li>
+                        <li><a href="https://cardioai-leadership-program.vercel.app/" target="_blank">CAILP Application</a></li>
+                        <li><a href="https://cardioai-brochure.vercel.app/" target="_blank">Program Brochure</a></li>
+                        <li><a href="https://partnership-form-theta.vercel.app/" target="_blank">Partner with Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="research-innovation.html">Research</a></li>
+                        <li><a href="https://cardioailive.com/press-release" target="_blank">Publications</a></li>
+                        <li><a href="https://hf-use-case.vercel.app/" target="_blank">Case Studies</a></li>
+                        <li><a href="https://cardioailive.com/blog" target="_blank">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/company/101103459/admin/dashboard/" target="_blank">LinkedIn</a></li>
+                        <li><a href="https://cardioailive.com/blog" target="_blank">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cardio AI Global Institute. All rights reserved. | <a href="#" style="color: rgba(255,255,255,0.8);">Privacy Policy</a> | <a href="#" style="color: rgba(255,255,255,0.8);">Terms of Use</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Reset form
+            this.reset();
+            
+            // Hide success message after 10 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 10000);
+            
+            // Here you would typically send the form data to your server
+            // Example:
+            // const formData = new FormData(this);
+            // fetch('/api/contact-research', {
+            //     method: 'POST',
+            //     body: formData
+            // }).then(response => response.json())
+            //   .then(data => console.log('Success:', data));
+        });
+    </script>
+</body>
+</html>
